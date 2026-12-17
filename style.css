@@ -391,12 +391,10 @@ nav a.nav-cta.active {
 .hero {
     position: relative;
     background-color: var(--color-black);
-    min-height: 88vh;
+    min-height: 86vh;
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 152px 0 112px;
+    padding: 136px 0 88px;
     overflow: hidden;
 }
 
@@ -421,24 +419,47 @@ nav a.nav-cta.active {
     inset: 0;
     z-index: 1;
     background: linear-gradient(
-        180deg,
-        rgba(28, 28, 28, 0.82) 0%,
-        rgba(28, 28, 28, 0.68) 50%,
-        rgba(28, 28, 28, 0.92) 100%
+        105deg,
+        rgba(28, 28, 28, 0.94) 0%,
+        rgba(28, 28, 28, 0.84) 52%,
+        rgba(28, 28, 28, 0.72) 100%
     );
 }
 
-.hero-content {
+.hero-grafismo {
+    position: absolute;
+    right: -60px;
+    bottom: -40px;
+    width: min(460px, 42vw);
+    opacity: 0.055;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.hero-grafismo img {
+    width: 100%;
+    height: auto;
+}
+
+.hero-grid {
     position: relative;
     z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    align-items: center;
+    gap: 48px;
+}
+
+.hero-content {
     color: var(--color-light);
-    max-width: 900px;
+    text-align: left;
+    max-width: 780px;
 }
 
 .hero-eyebrow {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 12px;
     font-family: var(--font-subtitle);
     font-size: .8rem;
@@ -446,43 +467,127 @@ nav a.nav-cta.active {
     text-transform: uppercase;
     letter-spacing: .16em;
     color: var(--color-light);
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     line-height: 1.4;
 }
 
-.hero-eyebrow::before,
-.hero-eyebrow::after {
+.hero-eyebrow::before {
     content: "";
     width: 28px;
     height: 2px;
     background-color: var(--color-bordo);
+    flex-shrink: 0;
 }
 
 .hero h1 {
     font-size: var(--fs-hero);
     color: var(--color-white);
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     letter-spacing: 0.03em;
-    line-height: 1.02;
+    line-height: 1.01;
 }
 
 .hero-subtitle {
     font-family: var(--font-subtitle);
-    font-size: clamp(1rem, 1.3vw + 0.6rem, 1.16rem);
+    font-size: clamp(1rem, 1.25vw + 0.58rem, 1.14rem);
     font-weight: 400;
-    max-width: 740px;
-    margin: 0 auto 38px;
-    color: var(--color-light);
-    opacity: .92;
+    max-width: 680px;
+    margin: 0 0 32px;
+    color: rgba(247, 247, 247, 0.94);
     line-height: 1.68;
+}
+
+.hero-subtitle strong {
+    color: var(--color-white);
+    font-weight: 600;
 }
 
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     gap: 16px;
+}
+
+.hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(247, 247, 247, 0.16);
+    font-family: var(--font-subtitle);
+    font-size: .82rem;
+    color: rgba(247, 247, 247, 0.8);
+}
+
+.hero-trust-label {
+    color: rgba(247, 247, 247, 0.62);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: .74rem;
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+.hero-trust-item {
+    color: var(--color-white);
+    font-weight: 600;
+}
+
+.hero-trust-sep {
+    color: var(--color-bordo);
+    font-weight: 700;
+}
+
+.hero-seal-card {
+    background: rgba(28, 28, 28, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(247, 247, 247, 0.16);
+    border-top: 4px solid var(--color-bordo);
+    border-radius: 10px;
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.36);
+}
+
+.hero-seal-card img {
+    width: 122px;
+    height: auto;
+}
+
+.hero-seal-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hero-seal-reg {
+    font-family: var(--font-subtitle);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--color-white);
+    background-color: var(--color-bordo);
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin: 0 auto;
+}
+
+.hero-seal-slogan {
+    font-family: var(--font-body);
+    font-size: .82rem;
+    color: rgba(247, 247, 247, 0.85);
+    line-height: 1.45;
 }
 
 /* Credibility & Operational Pillars Strip */
@@ -716,6 +821,22 @@ section {
     background-color: var(--color-black);
     color: var(--color-light);
     position: relative;
+    overflow: hidden;
+}
+
+.servicos-grafismo {
+    position: absolute;
+    left: -90px;
+    top: 40px;
+    width: min(420px, 38vw);
+    opacity: 0.04;
+    pointer-events: none;
+    user-select: none;
+}
+
+.servicos .container {
+    position: relative;
+    z-index: 2;
 }
 
 .servicos .section-eyebrow {
@@ -732,7 +853,7 @@ section {
 }
 
 .servicos .section-subtitle {
-    color: rgba(247, 247, 247, 0.8);
+    color: rgba(247, 247, 247, 0.84);
 }
 
 .servicos-grid {
@@ -747,7 +868,7 @@ section {
     border: 1px solid rgba(247, 247, 247, 0.1);
     border-top: 4px solid var(--color-bordo);
     border-radius: 8px;
-    padding: 32px 28px;
+    padding: 28px 26px;
     transition: var(--transition);
 }
 
@@ -757,27 +878,46 @@ section {
     border-top-color: var(--color-bordo);
 }
 
+.servico-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.servico-step {
+    font-family: var(--font-title);
+    font-size: 2.35rem;
+    line-height: 1;
+    color: rgba(247, 247, 247, 0.28);
+    letter-spacing: 0.04em;
+    transition: var(--transition);
+}
+
+.servico-card:hover .servico-step {
+    color: var(--color-bordo);
+}
+
 .servico-icon {
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
     border-radius: 8px;
-    background-color: rgba(139, 30, 30, 0.24);
+    background-color: rgba(139, 30, 30, 0.28);
     color: var(--color-white);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
-    margin-bottom: 20px;
+    font-size: 1.35rem;
 }
 
 .servico-card h3 {
-    font-size: 1.75rem;
+    font-size: 1.7rem;
     color: var(--color-white);
     margin-bottom: 10px;
 }
 
 .servico-card p {
-    color: rgba(247, 247, 247, 0.8);
+    color: rgba(247, 247, 247, 0.82);
     font-size: .92rem;
     line-height: 1.65;
 }
@@ -791,7 +931,17 @@ section {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 32px;
+    gap: 28px;
+}
+
+.parceiros-seal {
+    flex-shrink: 0;
+    opacity: 0.9;
+}
+
+.parceiros-seal img {
+    width: 78px;
+    height: auto;
 }
 
 .parceiros-copy {
@@ -805,7 +955,7 @@ section {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: .16em;
-    color: rgba(247, 247, 247, 0.7);
+    color: rgba(247, 247, 247, 0.72);
     margin-bottom: 6px;
 }
 
@@ -816,7 +966,7 @@ section {
 }
 
 .parceiros-copy p {
-    color: rgba(247, 247, 247, 0.84);
+    color: rgba(247, 247, 247, 0.86);
     font-size: .95rem;
     line-height: 1.65;
 }
@@ -856,6 +1006,93 @@ section {
 
 .parceiros-cta {
     flex-shrink: 0;
+}
+
+/* Estrutura Industrial & Logística */
+.estrutura {
+    background-color: var(--color-light);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.estrutura-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.estrutura-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.estrutura-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-bordo);
+}
+
+.estrutura-media {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background-color: var(--color-black);
+}
+
+.estrutura-media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.estrutura-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.estrutura-card:hover .estrutura-media img {
+    transform: scale(1.04);
+}
+
+.estrutura-badge {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    background-color: rgba(28, 28, 28, 0.88);
+    color: var(--color-white);
+    border-left: 3px solid var(--color-bordo);
+    font-family: var(--font-subtitle);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 4px;
+}
+
+.estrutura-body {
+    padding: 24px 24px 26px;
+    flex: 1;
+}
+
+.estrutura-body h3 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    color: var(--color-black);
+}
+
+.estrutura-body p {
+    font-size: .92rem;
+    color: var(--color-muted);
+    line-height: 1.65;
 }
 
 /* Produtos & Lojas Próprias */
@@ -1485,26 +1722,52 @@ section {
 
 /* Footer */
 footer {
+    position: relative;
+    overflow: hidden;
     background-color: var(--color-black);
     border-top: 3px solid var(--color-bordo);
-    color: rgba(247, 247, 247, 0.68);
-    padding: 46px 0 40px;
+    color: rgba(247, 247, 247, 0.78);
+    padding: 52px 0 42px;
     text-align: center;
 }
 
+.footer-grafismo {
+    position: absolute;
+    right: -80px;
+    bottom: -60px;
+    width: min(360px, 34vw);
+    opacity: 0.04;
+    pointer-events: none;
+    user-select: none;
+}
+
 .footer-content {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 18px;
 }
 
+.footer-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+
 .footer-logo img {
-    max-height: 48px;
+    max-height: 68px;
     width: auto;
     height: auto;
-    filter: brightness(0) invert(1);
-    opacity: .88;
+}
+
+.footer-seal-mark img {
+    max-height: 60px;
+    width: auto;
+    height: auto;
+    opacity: 0.85;
 }
 
 .footer-address,
@@ -1521,7 +1784,7 @@ footer {
     align-items: center;
     gap: 10px;
     font-size: .9rem;
-    color: rgba(247, 247, 247, 0.76);
+    color: rgba(247, 247, 247, 0.84);
     text-align: center;
 }
 
@@ -1545,7 +1808,7 @@ footer {
 
 .footer-address .icon,
 .footer-hours .icon {
-    color: rgba(247, 247, 247, 0.85);
+    color: rgba(247, 247, 247, 0.88);
 }
 
 .footer-links {
@@ -1556,7 +1819,7 @@ footer {
 
 .footer-links a,
 .link-btn {
-    color: rgba(247, 247, 247, 0.76);
+    color: rgba(247, 247, 247, 0.82);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -1578,7 +1841,7 @@ footer {
 
 .footer-copy {
     font-size: .84rem;
-    color: rgba(247, 247, 247, 0.52);
+    color: rgba(247, 247, 247, 0.68);
 }
 
 /* Fade-in Animation */
@@ -1775,6 +2038,23 @@ footer {
 
 /* Responsive Breakpoints */
 @media (max-width: 980px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .hero-seal-card {
+        flex-direction: row;
+        text-align: left;
+        justify-content: flex-start;
+        padding: 20px 24px;
+        max-width: 460px;
+    }
+    .hero-seal-card img {
+        width: 72px;
+    }
+    .hero-seal-reg {
+        margin: 0;
+    }
     .credibilidade-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 24px 0;
@@ -1789,12 +2069,16 @@ footer {
         padding-right: 0;
         border-right: 0;
     }
-    .servicos-grid {
+    .servicos-grid,
+    .estrutura-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .parceiros-banner {
         flex-direction: column;
         align-items: flex-start;
+    }
+    .parceiros-seal {
+        display: none;
     }
     .sobre-grid,
     .produtos-grid,
@@ -1857,17 +2141,28 @@ footer {
         display: none;
     }
     .hero {
-        min-height: 82vh;
-        padding: 132px 0 88px;
+        min-height: auto;
+        padding: 112px 0 68px;
     }
     .hero-eyebrow {
         font-size: .72rem;
         letter-spacing: .12em;
         gap: 8px;
     }
-    .hero-eyebrow::before,
-    .hero-eyebrow::after {
+    .hero-eyebrow::before {
         width: 16px;
+    }
+    .hero-seal-card {
+        display: none;
+    }
+    .hero-trust {
+        padding-right: 62px;
+    }
+    footer {
+        padding-bottom: 92px;
+    }
+    .estrutura-grid {
+        grid-template-columns: 1fr;
     }
     .logo img {
         max-height: 46px;
