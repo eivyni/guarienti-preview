@@ -1019,6 +1019,7 @@ section {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 26px;
+    margin-bottom: 28px;
 }
 
 .estrutura-card {
@@ -1038,53 +1039,61 @@ section {
     border-color: var(--color-bordo);
 }
 
-.estrutura-media {
+.estrutura-card-top {
     position: relative;
-    height: 220px;
-    overflow: hidden;
     background-color: var(--color-black);
-}
-
-.estrutura-media picture {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-.estrutura-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .5s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-
-.estrutura-card:hover .estrutura-media img {
-    transform: scale(1.04);
-}
-
-.estrutura-badge {
-    position: absolute;
-    left: 14px;
-    bottom: 14px;
-    background-color: rgba(28, 28, 28, 0.88);
+    border-bottom: 3px solid var(--color-bordo);
+    padding: 24px 24px 22px;
     color: var(--color-white);
-    border-left: 3px solid var(--color-bordo);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px 14px;
+}
+
+.estrutura-tag {
     font-family: var(--font-subtitle);
     font-size: .72rem;
     font-weight: 600;
-    letter-spacing: .1em;
+    letter-spacing: .14em;
     text-transform: uppercase;
-    padding: 5px 11px;
-    border-radius: 4px;
+    color: rgba(247, 247, 247, 0.78);
+    border-left: 3px solid var(--color-bordo);
+    padding-left: 10px;
+}
+
+.estrutura-top-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: rgba(139, 30, 30, 0.28);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.estrutura-display {
+    grid-column: 1 / -1;
+    font-family: var(--font-title);
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--color-white);
+    margin-top: 4px;
 }
 
 .estrutura-body {
     padding: 24px 24px 26px;
     flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .estrutura-body h3 {
-    font-size: 1.6rem;
+    font-size: 1.48rem;
     margin-bottom: 10px;
     color: var(--color-black);
 }
@@ -1093,6 +1102,60 @@ section {
     font-size: .92rem;
     color: var(--color-muted);
     line-height: 1.65;
+    margin-bottom: 18px;
+}
+
+.estrutura-list {
+    list-style: none;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.estrutura-list li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: .86rem;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.estrutura-list li .icon {
+    color: var(--color-bordo);
+    font-size: .95rem;
+}
+
+.estrutura-specs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background-color: var(--color-black);
+    border: 1px solid rgba(247, 247, 247, 0.12);
+    border-left: 5px solid var(--color-bordo);
+    border-radius: 8px;
+    padding: 22px 26px;
+    gap: 20px;
+}
+
+.estrutura-spec-item dt {
+    font-family: var(--font-subtitle);
+    font-size: .72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: rgba(247, 247, 247, 0.68);
+    margin-bottom: 4px;
+}
+
+.estrutura-spec-item dd {
+    font-family: var(--font-title);
+    font-size: 1.55rem;
+    letter-spacing: .03em;
+    color: var(--color-white);
+    line-height: 1.1;
 }
 
 /* Produtos & Lojas Próprias */
@@ -2070,7 +2133,8 @@ footer {
         border-right: 0;
     }
     .servicos-grid,
-    .estrutura-grid {
+    .estrutura-grid,
+    .estrutura-specs {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .parceiros-banner {
@@ -2161,7 +2225,8 @@ footer {
     footer {
         padding-bottom: 92px;
     }
-    .estrutura-grid {
+    .estrutura-grid,
+    .estrutura-specs {
         grid-template-columns: 1fr;
     }
     .logo img {
