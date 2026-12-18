@@ -5,7 +5,7 @@ const { execFileSync } = require("child_process");
 const rootDir = path.resolve(__dirname, "..");
 const optDir = path.join(rootDir, "optimized_images");
 const heroPath = path.join(optDir, "hero-bg-principal-1280.jpg");
-const logoPath = path.join(optDir, "logoprincipal.png");
+const logoPath = path.join(optDir, "logo-secundario-vermelho.png");
 const outJpg = path.join(optDir, "og-image.jpg");
 const tmpHtml = path.join("/tmp", "guarienti-og-render.html");
 const tmpPng = path.join("/tmp", "guarienti-og-render.png");
@@ -142,8 +142,8 @@ const html = `<!DOCTYPE html>
       </div>
       <div class="accent-bar"></div>
       <div class="eyebrow">Indústria Frigorífica · CISPOA 913 · SISBI-POA</div>
-      <h1>Abate para Terceiros, Lojas Próprias e Carnes</h1>
-      <p class="subtitle">Abate bovino e suíno, desossa, embalagem a vácuo e entrega com frota própria refrigerada.</p>
+      <h1>Abate Industrial para Terceiros no RS</h1>
+      <p class="subtitle">Abate bovino e suíno sob especificação, desossa, vácuo, rastreabilidade e frota própria refrigerada.</p>
     </div>
     <div class="footer-bar">
       <strong>frigorificoguarienti.com.br</strong>
