@@ -24,7 +24,7 @@ const mimeTypes = {
 const server = http.createServer((req, res) => {
     const reqUrl = new URL(req.url, `http://${req.headers.host}`);
     let pathname = decodeURIComponent(reqUrl.pathname);
-    if (pathname === "/") pathname = "/index.html";
+    if (pathname.endsWith("/")) pathname += "index.html";
 
     const safePath = path.normalize(path.join(rootDir, pathname));
     if (!safePath.startsWith(rootDir)) {

@@ -1,0 +1,67 @@
+{
+  "baseUrl": "https://frigorificoguarienti.com.br",
+  "generatedAt": "2026-12-18T13:13:03.954Z",
+  "total": 6,
+  "items": [
+    {
+      "name": "logo-principal-branco.png",
+      "path": "email/logo-principal-branco.png",
+      "url": "/midia/email/logo-principal-branco.png",
+      "category": "email",
+      "ext": "PNG",
+      "bytes": 11368,
+      "width": 680,
+      "height": 250
+    },
+    {
+      "name": "logo-principal-vermelho.png",
+      "path": "email/logo-principal-vermelho.png",
+      "url": "/midia/email/logo-principal-vermelho.png",
+      "category": "email",
+      "ext": "PNG",
+      "bytes": 11639,
+      "width": 680,
+      "height": 250
+    },
+    {
+      "name": "logo-secundario-branco.png",
+      "path": "email/logo-secundario-branco.png",
+      "url": "/midia/email/logo-secundario-branco.png",
+      "category": "email",
+      "ext": "PNG",
+      "bytes": 8917,
+      "width": 680,
+      "height": 213
+    },
+    {
+      "name": "logo-secundario-vermelho.png",
+      "path": "email/logo-secundario-vermelho.png",
+      "url": "/midia/email/logo-secundario-vermelho.png",
+      "category": "email",
+      "ext": "PNG",
+      "bytes": 8988,
+      "width": 680,
+      "height": 213
+    },
+    {
+      "name": "selo-branco.png",
+      "path": "email/selo-branco.png",
+      "url": "/midia/email/selo-branco.png",
+      "category": "email",
+      "ext": "PNG",
+      "bytes": 19561,
+      "width": 352,
+      "height": 485
+    },
+    {
+      "name": "selo-vermelho.png",
+      "path": "email/selo-vermelho.png",
+      "url": "/midia/email/selo-vermelho.png",
+      "category": "email",
+      "ext": "PNG",
+      "bytes": 19689,
+      "width": 352,
+      "height": 485
+    }
+  ]
+}

@@ -34,9 +34,11 @@ Toda evolução visual do site deve seguir estritamente o manual oficial da marc
 - `style.css` / `style.min.css` — Estilos fonte e versão minificada usada nas páginas
 - `script.js` / `script.min.js` — Scripts fonte e versão minificada
 - `optimized_images/` — Imagens otimizadas em `.webp`, `.jpg` e `.png`
+- `midia/` — Hospedagem estática de imagens para assinaturas de e-mail e materiais digitais (`midia/index.html` e `midia/manifest.json`, não indexados)
 - `favicon.ico`, `site.webmanifest`, `robots.txt`, `sitemap.xml` e `_headers` — SEO, PWA e cabeçalhos de cache/segurança
 - `scripts/build.js` — Gera `style.min.css` e `script.min.js` via `esbuild`
 - `scripts/generate-og.js` — Gera `optimized_images/og-image.jpg` (1200×630) no padrão da Identidade Visual 2025
+- `scripts/update-midia.js` — Atualiza `midia/manifest.json` com as imagens da pasta `midia/`
 - `scripts/dev.js` — Servidor estático local para desenvolvimento
 
 ## Como trabalhar no projeto
@@ -45,5 +47,6 @@ Toda evolução visual do site deve seguir estritamente o manual oficial da marc
 npm install
 npm run dev    # Servidor local em http://127.0.0.1:3000
 npm run build  # Atualiza style.min.css e script.min.js após editar style.css ou script.js
+npm run midia  # Atualiza midia/manifest.json após adicionar/remover imagens em midia/
 npm run og     # Regenera optimized_images/og-image.jpg no padrão oficial da marca
 ```

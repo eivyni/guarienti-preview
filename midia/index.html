@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Mídia &amp; Assinatura de E-mail | Frigorífico Guarienti</title>
+    <meta name="description" content="Hospedagem interna de imagens e gerador de assinatura de e-mail institucional do Frigorífico Guarienti.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#8B1E1E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../style.min.css?v=20261217">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" href="../optimized_images/favicon-32x32.png?v=2" type="image/png">
+    <link rel="apple-touch-icon" href="../optimized_images/apple-touch-icon.png?v=2">
+
+    <style>
+        .midia-hero {
+            background: linear-gradient(135deg, #1C1C1C 0%, #302F2F 100%);
+            color: #FFFFFF;
+            padding: 130px 0 48px;
+            border-bottom: 4px solid #8B1E1E;
+        }
+
+        .midia-hero .badge-internal {
+            display: inline-block;
+            background: rgba(139, 30, 30, 0.9);
+            color: #FFFFFF;
+            font-family: "Poppins", sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+
+        .midia-hero h1 {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: clamp(2.1rem, 4vw, 3.1rem);
+            letter-spacing: 0.04em;
+            margin: 0 0 10px;
+            color: #FFFFFF;
+        }
+
+        .midia-hero p {
+            font-family: "Montserrat", sans-serif;
+            color: #E2E2E2;
+            max-width: 720px;
+            margin: 0;
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+
+        .midia-section {
+            padding: 52px 0;
+            background: #F7F7F7;
+        }
+
+        .midia-section--alt {
+            background: #FFFFFF;
+            border-top: 1px solid #E5E5E5;
+        }
+
+        .midia-section-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .midia-section-header h2 {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2rem;
+            color: #1C1C1C;
+            margin: 0 0 4px;
+            letter-spacing: 0.03em;
+        }
+
+        .midia-section-header p {
+            margin: 0;
+            color: #555555;
+            font-size: 0.92rem;
+        }
+
+        .midia-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            background: #FFFFFF;
+            border: 1px solid #E2E2E2;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+        }
+
+        .midia-search-wrap {
+            flex: 1 1 240px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .midia-input {
+            width: 100%;
+            padding: 10px 13px;
+            border: 1px solid #D4D4D4;
+            border-radius: 6px;
+            font-family: "Montserrat", sans-serif;
+            font-size: 0.9rem;
+            color: #1C1C1C;
+            background: #FFFFFF;
+        }
+
+        .midia-input:focus {
+            outline: 2px solid rgba(139, 30, 30, 0.25);
+            border-color: #8B1E1E;
+        }
+
+        .midia-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .midia-pill {
+            border: 1px solid #D4D4D4;
+            background: #F7F7F7;
+            color: #302F2F;
+            font-family: "Poppins", sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 7px 13px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .midia-pill:hover {
+            border-color: #8B1E1E;
+            color: #8B1E1E;
+        }
+
+        .midia-pill.is-active {
+            background: #8B1E1E;
+            border-color: #8B1E1E;
+            color: #FFFFFF;
+        }
+
+        .midia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .midia-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E2E2;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+        }
+
+        .midia-preview {
+            height: 165px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            position: relative;
+            border-bottom: 1px solid #EAEAEA;
+            transition: background 0.2s ease;
+        }
+
+        .midia-preview.bg-light {
+            background: #FFFFFF;
+        }
+
+        .midia-preview.bg-dark {
+            background: #1C1C1C;
+        }
+
+        .midia-preview.bg-checker {
+            background-color: #F0F0F0;
+            background-image:
+                linear-gradient(45deg, #E2E2E2 25%, transparent 25%),
+                linear-gradient(-45deg, #E2E2E2 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #E2E2E2 75%),
+                linear-gradient(-45deg, transparent 75%, #E2E2E2 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+        }
+
+        .midia-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .midia-cat-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(28, 28, 28, 0.82);
+            color: #FFFFFF;
+            font-family: "Poppins", sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 3px 9px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .midia-card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .midia-card-title {
+            font-family: "Poppins", sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1C1C1C;
+            margin: 0;
+            word-break: break-word;
+        }
+
+        .midia-meta {
+            font-size: 0.78rem;
+            color: #666666;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .midia-url-input {
+            width: 100%;
+            font-family: monospace;
+            font-size: 0.78rem;
+            padding: 7px 9px;
+            border: 1px solid #DCDCDC;
+            border-radius: 5px;
+            background: #FAFAFA;
+            color: #302F2F;
+        }
+
+        .midia-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 4px;
+        }
+
+        .midia-btn {
+            font-family: "Poppins", sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #D4D4D4;
+            background: #FFFFFF;
+            color: #1C1C1C;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.16s ease;
+        }
+
+        .midia-btn:hover {
+            border-color: #8B1E1E;
+            color: #8B1E1E;
+        }
+
+        .midia-btn--primary {
+            background: #8B1E1E;
+            border-color: #8B1E1E;
+            color: #FFFFFF;
+        }
+
+        .midia-btn--primary:hover {
+            background: #701616;
+            border-color: #701616;
+            color: #FFFFFF;
+        }
+
+        .midia-btn--dark {
+            background: #1C1C1C;
+            border-color: #1C1C1C;
+            color: #FFFFFF;
+        }
+
+        .midia-btn--dark:hover {
+            background: #302F2F;
+            color: #FFFFFF;
+        }
+
+        .midia-note {
+            margin-top: 24px;
+            padding: 16px 18px;
+            background: #FFFFFF;
+            border-left: 4px solid #8B1E1E;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: #302F2F;
+            line-height: 1.6;
+        }
+
+        .midia-note code {
+            background: #F1F1F1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.84rem;
+        }
+
+        .sig-layout {
+            display: grid;
+            grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.15fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .sig-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sig-panel {
+            background: #F7F7F7;
+            border: 1px solid #E2E2E2;
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .sig-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 560px) {
+            .sig-form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sig-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .sig-field--full {
+            grid-column: 1 / -1;
+        }
+
+        .sig-field label {
+            font-family: "Poppins", sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #302F2F;
+        }
+
+        .sig-preview-box {
+            background: #FFFFFF;
+            border: 1px dashed #CCCCCC;
+            border-radius: 8px;
+            padding: 24px;
+            overflow-x: auto;
+            margin-bottom: 16px;
+        }
+
+        .sig-code-box {
+            width: 100%;
+            min-height: 120px;
+            font-family: monospace;
+            font-size: 0.76rem;
+            padding: 10px 12px;
+            border: 1px solid #D4D4D4;
+            border-radius: 6px;
+            background: #FFFFFF;
+            color: #302F2F;
+            resize: vertical;
+        }
+
+        .midia-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1C1C1C;
+            color: #FFFFFF;
+            padding: 12px 18px;
+            border-radius: 8px;
+            border-left: 4px solid #8B1E1E;
+            font-family: "Poppins", sans-serif;
+            font-size: 0.85rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 9999;
+        }
+
+        .midia-toast.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+
+    <header id="header">
+        <div class="container header-content">
+            <a href="../index.html#inicio" class="logo" aria-label="Frigorífico Guarienti - Página Inicial">
+                <picture>
+                    <source type="image/webp" srcset="../optimized_images/logoprincipal.webp 200w, ../optimized_images/logoprincipal-480.webp 480w, ../optimized_images/logoprincipal-768.webp 768w" sizes="(max-width: 768px) 120px, 180px">
+                    <img src="../optimized_images/logoprincipal.png" alt="Logo Frigorífico Guarienti" loading="eager" decoding="async" width="200" height="94">
+                </picture>
+            </a>
+
+            <button class="menu-btn" id="menu-btn" aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menu">
+                <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <nav id="nav-menu" role="navigation" aria-label="Menu principal">
+                <ul>
+                    <li><a href="../index.html#inicio" class="nav-link">Site Principal</a></li>
+                    <li><a href="#catalogo" class="nav-link">Catálogo de Imagens</a></li>
+                    <li><a href="#assinatura" class="nav-link nav-cta">Gerador de Assinatura</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="midia-hero">
+            <div class="container">
+                <span class="badge-internal">Uso Interno • Não Indexado</span>
+                <h1>Hospedagem de Imagens &amp; Assinatura de E-mail</h1>
+                <p>Repositório estático de imagens oficiais do Frigorífico Guarienti com URLs permanentes em HTTPS para assinaturas de e-mail, comunicados e materiais digitais.</p>
+            </div>
+        </section>
+
+        <section id="catalogo" class="midia-section">
+            <div class="container">
+                <div class="midia-section-header">
+                    <div>
+                        <h2>Catálogo de Imagens Hospedadas</h2>
+                        <p id="midia-count">Carregando imagens...</p>
+                    </div>
+                    <div class="midia-pills" aria-label="Fundo da pré-visualização">
+                        <button type="button" class="midia-pill is-active" data-bg="bg-checker">Fundo Xadrez</button>
+                        <button type="button" class="midia-pill" data-bg="bg-light">Fundo Claro</button>
+                        <button type="button" class="midia-pill" data-bg="bg-dark">Fundo Escuro</button>
+                    </div>
+                </div>
+
+                <div class="midia-toolbar">
+                    <div class="midia-search-wrap">
+                        <input type="search" id="midia-search" class="midia-input" placeholder="Buscar por nome do arquivo (ex: logo, selo, banner)..." aria-label="Buscar imagens">
+                    </div>
+                    <div class="midia-pills" id="midia-categories" aria-label="Filtrar por pasta"></div>
+                </div>
+
+                <div class="midia-grid" id="midia-grid"></div>
+
+                <div class="midia-note">
+                    <strong>Como adicionar novas imagens:</strong> salve arquivos <code>.png</code>, <code>.jpg</code> ou <code>.gif</code> dentro da pasta <code>midia/</code> (ou em subpastas como <code>midia/email/</code>) no repositório, execute <code>npm run midia</code> para atualizar o catálogo e envie para o GitHub. Para assinaturas de e-mail, dê preferência a <strong>PNG</strong> ou <strong>JPG</strong> (clientes como Outlook e Gmail não exibem <code>.webp</code> de forma consistente).
+                </div>
+            </div>
+        </section>
+
+        <section id="assinatura" class="midia-section midia-section--alt">
+            <div class="container">
+                <div class="midia-section-header">
+                    <div>
+                        <h2>Gerador de Assinatura de E-mail</h2>
+                        <p>Preencha os dados, escolha a imagem hospedada e copie a assinatura pronta para colar no Gmail, Outlook ou Webmail.</p>
+                    </div>
+                </div>
+
+                <div class="sig-layout">
+                    <div class="sig-panel">
+                        <div class="sig-form-grid">
+                            <div class="sig-field sig-field--full">
+                                <label for="sig-name">Nome completo</label>
+                                <input type="text" id="sig-name" class="midia-input" value="Equipe Comercial">
+                            </div>
+                            <div class="sig-field">
+                                <label for="sig-role">Cargo / Setor</label>
+                                <input type="text" id="sig-role" class="midia-input" value="Departamento Comercial">
+                            </div>
+                            <div class="sig-field">
+                                <label for="sig-phone">Telefone / WhatsApp</label>
+                                <input type="text" id="sig-phone" class="midia-input" value="(55) 93619-0578">
+                            </div>
+                            <div class="sig-field">
+                                <label for="sig-email">E-mail</label>
+                                <input type="email" id="sig-email" class="midia-input" value="comercial@frigorificoguarienti.com.br">
+                            </div>
+                            <div class="sig-field">
+                                <label for="sig-site">Site</label>
+                                <input type="url" id="sig-site" class="midia-input" value="https://frigorificoguarienti.com.br">
+                            </div>
+                            <div class="sig-field sig-field--full">
+                                <label for="sig-address">Endereço</label>
+                                <input type="text" id="sig-address" class="midia-input" value="Rodovia RS-210, Km 2,5, nº 870 — Boa Vista do Buricá/RS">
+                            </div>
+                            <div class="sig-field">
+                                <label for="sig-image">Imagem da assinatura</label>
+                                <select id="sig-image" class="midia-input"></select>
+                            </div>
+                            <div class="sig-field">
+                                <label for="sig-width">Largura da imagem (px)</label>
+                                <input type="number" id="sig-width" class="midia-input" value="150" min="60" max="320" step="5">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sig-panel">
+                        <div class="sig-preview-box" id="sig-preview" aria-label="Pré-visualização da assinatura"></div>
+
+                        <div class="midia-actions" style="margin-bottom: 14px;">
+                            <button type="button" class="midia-btn midia-btn--primary" id="btn-copy-sig-rich">Copiar Assinatura (Colar no E-mail)</button>
+                            <button type="button" class="midia-btn midia-btn--dark" id="btn-copy-sig-html">Copiar Código HTML</button>
+                        </div>
+
+                        <label for="sig-html-output" style="display:block; font-family:'Poppins',sans-serif; font-size:0.78rem; font-weight:500; color:#302F2F; margin-bottom:6px;">Código HTML gerado:</label>
+                        <textarea id="sig-html-output" class="sig-code-box" readonly></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom" style="padding: 24px 0; text-align: center;">
+                <p style="margin:0; font-size:0.85rem; color:#CCCCCC;">&copy; Frigorífico Guarienti — Central de Mídia Interna (<a href="../index.html" style="color:#FFFFFF; text-decoration:underline;">Voltar ao site</a>)</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="midia-toast" id="midia-toast" role="status" aria-live="polite"></div>
+
+    <script src="../script.min.js?v=20261217" defer></script>
+    <script>
+        (function () {
+            const PRODUCTION_ORIGIN = "https://frigorificoguarienti.com.br";
+            let manifestData = { baseUrl: PRODUCTION_ORIGIN, items: [] };
+            let activeCategory = "todas";
+            let previewBg = "bg-checker";
+
+            const gridEl = document.getElementById("midia-grid");
+            const countEl = document.getElementById("midia-count");
+            const categoriesEl = document.getElementById("midia-categories");
+            const searchEl = document.getElementById("midia-search");
+            const toastEl = document.getElementById("midia-toast");
+
+            const sigFields = {
+                name: document.getElementById("sig-name"),
+                role: document.getElementById("sig-role"),
+                phone: document.getElementById("sig-phone"),
+                email: document.getElementById("sig-email"),
+                site: document.getElementById("sig-site"),
+                address: document.getElementById("sig-address"),
+                image: document.getElementById("sig-image"),
+                width: document.getElementById("sig-width")
+            };
+            const sigPreviewEl = document.getElementById("sig-preview");
+            const sigHtmlOutputEl = document.getElementById("sig-html-output");
+
+            let toastTimer = null;
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.add("is-visible");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2400);
+            }
+
+            async function copyText(text, successMsg) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast(successMsg);
+                } catch (_) {
+                    const tmp = document.createElement("textarea");
+                    tmp.value = text;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(tmp);
+                    showToast(successMsg);
+                }
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            function formatBytes(bytes) {
+                if (bytes < 1024) return bytes + " B";
+                return (bytes / 1024).toFixed(1) + " KB";
+            }
+
+            function getPublicUrl(item) {
+                const base = manifestData.baseUrl || PRODUCTION_ORIGIN;
+                return base.replace(/\/$/, "") + item.url;
+            }
+
+            function getPreviewSrc(item) {
+                return item.path;
+            }
+
+            function renderCategories() {
+                const cats = ["todas", ...new Set(manifestData.items.map((i) => i.category))];
+                categoriesEl.innerHTML = cats
+                    .map((cat) => {
+                        const label = cat === "todas" ? "Todas" : cat;
+                        const activeClass = cat === activeCategory ? " is-active" : "";
+                        return `<button type="button" class="midia-pill${activeClass}" data-cat="${escapeHtml(cat)}">${escapeHtml(label)}</button>`;
+                    })
+                    .join("");
+            }
+
+            function renderGrid() {
+                const query = searchEl.value.trim().toLowerCase();
+                const filtered = manifestData.items.filter((item) => {
+                    const matchCat = activeCategory === "todas" || item.category === activeCategory;
+                    const matchSearch = !query || item.path.toLowerCase().includes(query) || item.name.toLowerCase().includes(query);
+                    return matchCat && matchSearch;
+                });
+
+                countEl.textContent = `${filtered.length} de ${manifestData.items.length} imagem(ns) exibida(s)`;
+
+                if (!filtered.length) {
+                    gridEl.innerHTML = `<div style="grid-column:1/-1;padding:32px;background:#fff;border-radius:10px;text-align:center;color:#666;">Nenhuma imagem encontrada para esse filtro.</div>`;
+                    return;
+                }
+
+                gridEl.innerHTML = filtered
+                    .map((item) => {
+                        const publicUrl = getPublicUrl(item);
+                        const dims = item.width && item.height ? `${item.width} × ${item.height} px` : "Dimensões N/D";
+                        const imgTag = `<img src="${publicUrl}" alt="Frigorífico Guarienti" ${item.width ? `width="${item.width}"` : ""} ${item.height ? `height="${item.height}"` : ""} style="display:block;border:0;outline:none;">`;
+                        return `
+                            <article class="midia-card">
+                                <div class="midia-preview ${previewBg}">
+                                    <span class="midia-cat-tag">${escapeHtml(item.category)}</span>
+                                    <img src="${escapeHtml(getPreviewSrc(item))}" alt="${escapeHtml(item.name)}" loading="lazy">
+                                </div>
+                                <div class="midia-card-body">
+                                    <h3 class="midia-card-title">${escapeHtml(item.name)}</h3>
+                                    <div class="midia-meta">
+                                        <span>${escapeHtml(item.ext)}</span>
+                                        <span>${escapeHtml(dims)}</span>
+                                        <span>${escapeHtml(formatBytes(item.bytes))}</span>
+                                    </div>
+                                    <input type="text" class="midia-url-input" value="${escapeHtml(publicUrl)}" readonly aria-label="URL pública de ${escapeHtml(item.name)}">
+                                    <div class="midia-actions">
+                                        <button type="button" class="midia-btn midia-btn--primary" data-copy-url="${escapeHtml(publicUrl)}">Copiar URL</button>
+                                        <button type="button" class="midia-btn" data-copy-html="${escapeHtml(imgTag)}">Copiar &lt;img&gt;</button>
+                                        <a href="${escapeHtml(getPreviewSrc(item))}" target="_blank" rel="noopener noreferrer" class="midia-btn">Abrir</a>
+                                    </div>
+                                </div>
+                            </article>
+                        `;
+                    })
+                    .join("");
+            }
+
+            function populateSignatureImages() {
+                const emailFirst = [...manifestData.items].sort((a, b) => {
+                    if (a.path === "email/logo-principal-vermelho.png") return -1;
+                    if (b.path === "email/logo-principal-vermelho.png") return 1;
+                    return a.path.localeCompare(b.path);
+                });
+                sigFields.image.innerHTML = emailFirst
+                    .map((item) => `<option value="${escapeHtml(getPublicUrl(item))}" data-local="${escapeHtml(getPreviewSrc(item))}">${escapeHtml(item.path)}</option>`)
+                    .join("");
+            }
+
+            function buildSignatureHtml(useLocalPreview) {
+                const name = escapeHtml(sigFields.name.value.trim() || "Frigorífico Guarienti");
+                const role = escapeHtml(sigFields.role.value.trim());
+                const phone = escapeHtml(sigFields.phone.value.trim());
+                const email = escapeHtml(sigFields.email.value.trim());
+                const siteRaw = sigFields.site.value.trim() || "https://frigorificoguarienti.com.br";
+                const site = escapeHtml(siteRaw);
+                const siteDisplay = escapeHtml(siteRaw.replace(/^https?:\/\//, "").replace(/\/$/, ""));
+                const address = escapeHtml(sigFields.address.value.trim());
+                const selectedOpt = sigFields.image.options[sigFields.image.selectedIndex];
+                const publicImgUrl = sigFields.image.value || `${PRODUCTION_ORIGIN}/midia/email/logo-principal-vermelho.png`;
+                const localImgUrl = (selectedOpt && selectedOpt.getAttribute("data-local")) || "email/logo-principal-vermelho.png";
+                const imgUrl = escapeHtml(useLocalPreview ? localImgUrl : publicImgUrl);
+                const imgWidth = Math.max(60, Math.min(320, Number(sigFields.width.value) || 150));
+
+                return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#1C1C1C;border-collapse:collapse;max-width:560px;">
+  <tr>
+    <td style="padding:0 18px 0 0;vertical-align:middle;border-right:3px solid #8B1E1E;">
+      <a href="${site}" target="_blank" style="text-decoration:none;">
+        <img src="${imgUrl}" alt="Frigorífico Guarienti" width="${imgWidth}" style="display:block;width:${imgWidth}px;height:auto;border:0;outline:none;">
+      </a>
+    </td>
+    <td style="padding:2px 0 2px 18px;vertical-align:middle;font-size:13px;line-height:1.5;color:#302F2F;">
+      <div style="font-size:15px;font-weight:bold;color:#1C1C1C;margin-bottom:2px;">${name}</div>
+      ${role ? `<div style="font-size:12px;font-weight:600;color:#8B1E1E;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">${role}</div>` : ""}
+      ${phone ? `<div><strong>Tel/WhatsApp:</strong> <span style="color:#302F2F;">${phone}</span></div>` : ""}
+      ${email ? `<div><strong>E-mail:</strong> <a href="mailto:${email}" style="color:#8B1E1E;text-decoration:none;">${email}</a></div>` : ""}
+      <div><strong>Site:</strong> <a href="${site}" target="_blank" style="color:#8B1E1E;text-decoration:none;">${siteDisplay}</a></div>
+      ${address ? `<div style="font-size:11px;color:#666666;margin-top:5px;">${address}</div>` : ""}
+    </td>
+  </tr>
+</table>`;
+            }
+
+            function renderSignature() {
+                sigPreviewEl.innerHTML = buildSignatureHtml(true);
+                sigHtmlOutputEl.value = buildSignatureHtml(false);
+            }
+
+            document.querySelectorAll("[data-bg]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll("[data-bg]").forEach((b) => b.classList.remove("is-active"));
+                    btn.classList.add("is-active");
+                    previewBg = btn.getAttribute("data-bg");
+                    renderGrid();
+                });
+            });
+
+            categoriesEl.addEventListener("click", (e) => {
+                const btn = e.target.closest("[data-cat]");
+                if (!btn) return;
+                activeCategory = btn.getAttribute("data-cat");
+                renderCategories();
+                renderGrid();
+            });
+
+            searchEl.addEventListener("input", renderGrid);
+
+            gridEl.addEventListener("click", (e) => {
+                const urlBtn = e.target.closest("[data-copy-url]");
+                if (urlBtn) {
+                    copyText(urlBtn.getAttribute("data-copy-url"), "URL copiada para a área de transferência!");
+                    return;
+                }
+                const htmlBtn = e.target.closest("[data-copy-html]");
+                if (htmlBtn) {
+                    copyText(htmlBtn.getAttribute("data-copy-html"), "Tag <img> copiada!");
+                }
+            });
+
+            Object.values(sigFields).forEach((el) => {
+                el.addEventListener("input", renderSignature);
+                el.addEventListener("change", renderSignature);
+            });
+
+            document.getElementById("btn-copy-sig-html").addEventListener("click", () => {
+                copyText(sigHtmlOutputEl.value, "Código HTML da assinatura copiado!");
+            });
+
+            document.getElementById("btn-copy-sig-rich").addEventListener("click", async () => {
+                const html = sigHtmlOutputEl.value;
+                try {
+                    if (navigator.clipboard && window.ClipboardItem) {
+                        const htmlBlob = new Blob([html], { type: "text/html" });
+                        const textBlob = new Blob([sigPreviewEl.innerText], { type: "text/plain" });
+                        await navigator.clipboard.write([
+                            new ClipboardItem({ "text/html": htmlBlob, "text/plain": textBlob })
+                        ]);
+                        showToast("Assinatura copiada! Cole (Ctrl+V) no seu e-mail.");
+                        return;
+                    }
+                } catch (_) {}
+
+                const range = document.createRange();
+                range.selectNodeContents(sigPreviewEl);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+                document.execCommand("copy");
+                sel.removeAllRanges();
+                showToast("Assinatura copiada! Cole (Ctrl+V) no seu e-mail.");
+            });
+
+            fetch("manifest.json?v=" + Date.now())
+                .then((res) => res.json())
+                .then((data) => {
+                    manifestData = data;
+                    renderCategories();
+                    renderGrid();
+                    populateSignatureImages();
+                    renderSignature();
+                })
+                .catch(() => {
+                    countEl.textContent = "Erro ao carregar midia/manifest.json. Execute npm run midia.";
+                });
+        })();
+    </script>
+</body>
+</html>
